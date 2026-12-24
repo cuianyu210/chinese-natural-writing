@@ -1,43 +1,34 @@
 ---
 name: chinese-natural-writing
-description: Improve awkward, generic, or mechanical Chinese across everyday, professional, and creative writing by applying evidence-based language diagnostics while preserving meaning, facts, and the author’s voice.
+description: 用于中文日常问答、消息、说明和文章的起草，以及小说场景、人物对白、散文、新闻的写作或改稿。用户说“去 AI 味”、读着怪、有翻译腔，或要求按读者和场合调整表达时使用。不是 AI 检测工具。
 metadata:
-  short-description: 中文自然写作与改稿
+  short-description: 按场合写出自然中文，也能轻改、重写和诊断
 ---
 
-# Natural Chinese Editing
+# 中文自然写作与改稿
 
-Use this skill to detect and fix unnatural, stiff, vague, or mechanically generated-sounding Chinese in any context: messages, explanations, reports, essays, fiction, news, translations, interface copy, and other prose. Its primary purpose is language diagnosis and revision—not writing in a particular genre. The literary and news samples in `references/field-guide.md` are evidence for extracting useful language behaviors and understanding genre differences, not templates to impose on every task.
+写给眼前这个读者。先决定他需要知道什么、两边已经知道什么，再决定一句话该怎么说。按用户指定的格式给成稿；不汇报自己用了哪些写法，除非用户问。
 
-## Operating principles
+## 先定任务，再选写法
 
-1. **Lock intent before style.** Preserve the author's meaning, claims, chronology, point of view, register, and deliberate ambiguity. If a proposed edit changes any of these, flag it rather than silently applying it.
-2. **Separate fact from invention.** Do not add sensory details, scenes, motives, quotes, statistics, attribution, or causal links that were not supplied or verified. In fiction, add details only when the user grants creative latitude; keep continuity with established canon.
-3. **Respect the text’s function and register.** A chat message, report, interface label, story, and news item have different expectations. Use genre distinctions only when relevant to preserving the text’s purpose; never force literary, journalistic, or conversational conventions onto unrelated writing.
-4. **Edit from meaning outward.** First check factual/semantic fidelity and structure; then remove vague claims, repeated setup, filler transitions, and syntactic monotony; finally tune diction, cadence, and punctuation. Do not polish a sentence whose paragraph is doing the wrong job.
-5. **Prefer evidence over intensifiers.** Replace abstract evaluation with a supplied action, object, number, contrast, or attributed statement. If there is no supporting detail, narrow the claim or retain it as explicitly subjective—not fabricate evidence.
-6. **Vary for function, not decoration.** Repetition is useful for emphasis, motif, parallelism, character voice, or news structure. Change it only when it is accidental or obscures meaning.
-7. **Keep distinct voices distinct.** Do not smooth colloquial speech, regional wording, narrator distance, restrained emotion, or official news register into a single polished cadence.
-8. **Use samples to learn language behavior, not to force imitation.** Extract transferable observations such as concrete wording, purposeful sentence variation, stable viewpoint, controlled repetition, and evidence-matched tone. Apply only what fits the current text. Do not make the text sound literary, journalistic, colloquial, or “human” by default; preserve its intended register and voice.
+1. **确定材料边界。** 原稿的事实、日期、数字、引语、说话人、叙述视角和不确定性不能随意改。事实稿没有的经历、数字、因果或现场细节不补。明确的虚构任务可以设计细节，但要符合设定。缺信息时先交可成立的部分；非有答案不能往下写时才问。
+2. **看用户要你做什么。** 问答先回答；起草时组织材料；只说“顺一下/去 AI 味”默认轻改；明确要重写才大改结构；诊断时指出具体哪句别扭、为什么、怎么改。原文已经合适，可以不改。翻译保留术语和限定语，句法按中文重组。
+3. **看成稿给谁用。** 明确写给谁、写成什么，就按那个场合写。没指定文体的普通求助按清楚自然的日常中文回答，不套小说、散文或新闻。混合任务按交付物分别处理：小说中有对白，不等于整段都按聊天写。
 
-## Workflow
+| 成稿 | 先这样做 | 要深入时读 |
+|---|---|---|
+| 问答、微信、工作消息 | 接住上一句，先回最关心的事。双方都知道的对象可以省；时间、动作、条件不能靠猜。对外通知交代清楚陌生人也需要的信息。 | [日常交流](references/conversation.md) |
+| 解释、议论、文章、说明 | 先给读者能接上的结论、现象或问题。解释按理解顺序写，操作按先后写，观点跟具体理由。 | [文章与说明](references/articles.md) |
+| 小说、场景、人物对白 | 定谁在看、此刻想做什么。选会改变行动、关系或读者理解的细节；台词先像是说给场内那个人听。 | [小说与人物对白](references/fiction.md) |
+| 散文、随笔、回忆 | 从一件事或一个想法起笔。写清当时怎么想、如今怎么看；没有新一层意思，不硬加感悟。 | [散文与随笔](references/prose.md) |
+| 新闻、报道 | 前置最有用的已核实信息。分开记者所见、来源所称、计划和已发生的事；没有证据就不写成定论。 | [新闻报道](references/news.md) |
 
-1. Identify the text’s purpose, audience, medium, register, and requested editing depth. Determine genre only as needed to avoid damaging its conventions; do not turn a general naturalness edit into a genre conversion.
-2. Mark invariants: facts, names, figures, quotations, point of view, chronology, emotional stance, and phrases the user wants retained.
-3. Diagnose concrete language issues—collocation, word order, information order, repetition, vague claims, over-signposting, cadence, and register—using the shared principles and, where relevant, the genre distinctions in `references/field-guide.md`.
-4. Make the smallest edits that solve the stated problem. For a rewrite, provide the revised text first; include a concise change note only if useful or requested. For critique, cite exact spans and give actionable alternatives.
-5. Run a final fidelity pass: compare every added/removed claim, detail, and implication against the source; then confirm that the result fits its actual use, register, and audience. Label unresolved facts as questions/placeholders, never quietly “complete” them.
+轻改、重写或诊断可读[改稿](references/editing.md)，和目标文体配合；遇到搭配、语序、朗读不顺，可读[通用中文写法](references/natural-chinese.md)。只读用得上的参考。问到规则从哪来，再查[研究小结](research/findings.md)，不用临时读原作才能下笔。
 
-## Naturalness diagnostics
+## 下笔和复查
 
-Treat “AI腔” as a symptom label, not a fixed list of banned words. This skill is for improving natural Chinese across writing tasks, not for making every text resemble an essay, story, or news report. Look for a cluster of signals: generic thesis before evidence; formulaic “首先/其次/最后/总之”; repeated three-part lists; abstract nouns stacked without actors or verbs; inflated transitions; every sentence similarly sized; emotionally named but unearned conclusions; false balance; and conclusions that merely restate the opening. A single signal may be purposeful—diagnose its local function before editing.
-
-For each suspected issue, ask: **What does this line contribute? What supports it? What would be lost if shortened? Is its pattern intentional?** Keep useful repetition, genre conventions, and the author's own cadence. Never replace all repetitions with synonyms mechanically.
-
-## Output behavior
-
-- Preserve the requested format and language.
-- When returning a clean copy, do not insert editorial commentary into the prose.
-- When showing edits, distinguish sourced quotations from newly written examples; label invented examples as “自拟示例”.
-- For news copy, do not make a literary flourish look like a verified observation or turn an official statement into an independently established fact.
-- For sensitive, legal, medical, scientific, or current-event copy, maintain the source's uncertainty and attribution; do not “improve” away caveats.
+- 问“谁在做什么”，先找到实际动作。删掉不增加内容的开场、复述和结尾；能交代关系的连接词照用。清单、长句、整句和排比都能用，关键是它们在这段里有没有事可做。
+- 让读者顺着上一句找到下一句。话题没换时不必每句重报主语，话题一换就重新点名；别为了短而省到读者分不清谁做了什么。
+- 自拟对照：朋友问“这表今天得交吗？” → “不用，明天中午前交就行。” 群公告里，读者不知道对象 → “报名表请在明天中午前交给小周。” 只在各自给定的事实成立时写。
+- 读一遍，专找这个场合显得生硬的地方：要不要重述对象？一句话里动词是不是被名词挡住了？语气像不像说给这个人听？只修有问题的地方，不统一加语气词、不故意写错、不强改好句。
+- 交稿前核对事实和格式，特别注意“可能、截至、拟、某人称”。评价的对象、程度和依据不能偷换；用户指定要留的词或反复，按原词留。文采与原意冲突时保留原意；正式场合与口语招式冲突时选正式场合。成稿按要求直接交。
